@@ -24,7 +24,15 @@ export class ApiError extends Error {
   }
 }
 
-let useSimulatorMode: boolean | null = null;
+export function isStaticDemoHost(): boolean {
+  return typeof window !== 'undefined' && /\.github\.io$/i.test(window.location.hostname);
+}
+
+let useSimulatorMode: boolean | null = isStaticDemoHost() ? true : null;
+
+export function isDemoModeActive(): boolean {
+  return useSimulatorMode === true;
+}
 
 async function withFallback<T>(realCall: () => Promise<T>, demoCall: () => Promise<T>): Promise<T> {
   if (useSimulatorMode === true) {

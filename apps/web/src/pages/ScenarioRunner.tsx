@@ -239,10 +239,20 @@ export function ScenarioRunner() {
 
           <Panel
             title={
-              showRun ? `3. ${t('Result', 'Kết quả')}: ${runTitle}` : `3. ${t('Result', 'Kết quả')}`
+              showRun
+                ? `3. ${t('Active Run Result', 'Kết quả lần chạy đang xem')}: ${runTitle}`
+                : `3. ${t('Active Run Result', 'Kết quả lần chạy đang xem')}`
             }
             action={showRun && <StatusBadge value={showRun.status} />}
           >
+            {showRun && showRun.type !== entry.type && (
+              <p className="mb-3 rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+                {t(
+                  `Showing the currently selected run (${runTitle}). Press Run above to execute “${entryTitle}”.`,
+                  `Đang hiển thị kết quả của lần chạy được chọn ở trên (${runTitle}). Bấm nút Chạy phía trên để chạy kịch bản “${entryTitle}”.`,
+                )}
+              </p>
+            )}
             {!showRun ? (
               <p className="text-sm text-muted">
                 {t(

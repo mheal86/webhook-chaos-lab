@@ -189,6 +189,21 @@ export function HowItWorks() {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 rounded-md border border-line bg-bg/60 px-3 py-2 text-xs text-slate-300">
+              {t(
+                'Note: The Scenario Runner runs 7 HTTP & delivery fault presets interactively. Full infrastructure chaos tests (Redis queue loss, mid-send worker crash & lease recovery) are automated in the Docker Compose stack on ',
+                'Lưu ý: Mục Chạy kịch bản mô phỏng trực tiếp 7 tình huống lỗi HTTP & delivery. Các bài test chaos hạ tầng (mất Redis queue, worker sập giữa chừng & thu hồi lease) chạy tự động qua Docker Compose trong repo ',
+              )}
+              <a
+                href="https://github.com/mheal86/webhook-chaos-lab"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-sky-300 underline hover:text-sky-200"
+              >
+                GitHub (mheal86/webhook-chaos-lab)
+              </a>
+              .
+            </p>
           </Panel>
 
           <Panel
